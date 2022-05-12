@@ -785,34 +785,7 @@ ERRORS
 
 ---
 
-## tgetent
-```c
-#include <curses.h>
-#include <term.h>
-
-extern char PC;
-extern char * UP;
-extern char * BC;
-extern unsigned ospeed;
-
-int tgetent(char *bp, const char *name);
-```
-
-Description
-These routines are included as a conversion aid for programs that use the termcap library. Their parameters are the same and the routines are emulated using the terminfo database. Thus, they can only be used to query the capabilities of entries for which a terminfo entry has been compiled.
-
-The tgetent routine loads the entry for name. It returns 1 on success, 0 if there is no such entry, and -1 if the terminfo database could not be found. The emulation ignores the buffer pointer bp.
-
-The variables PC, UP and BC are set by tgetent to the terminfo entry's data for pad_char, cursor_up and backspace_if_not_bs, respectively. UP is not used by ncurses. PC is used in the tdelay_output function. BC is used in the tgoto emulation. The variable ospeed is set by ncurses in a system-specific coding to reflect the terminal speed.
-
-Return Value
-Except where explicitly noted, routines that return an integer return ERR upon failure and OK (SVr4 only specifies "an integer value other than ERR") upon successful completion.
-
-Routines that return pointers return NULL on error.
-
----
-
-## tgetflag tgetnum tgetstr tgoto
+## tgetent tgetflag tgetnum tgetstr tgoto
 ```c
 #include <curses.h>
 #include <term.h>
@@ -829,5 +802,29 @@ char *tgetstr(char *id, char **area);
 char *tgoto(const char *cap, int col, int row);
 int tputs(const char *str, int affcnt, int (*putc)(int));
 ```
+
+Description
+These routines are included as a conversion aid for programs that use the termcap library. Their parameters are the same and the routines are emulated using the terminfo database. Thus, they can only be used to query the capabilities of entries for which a terminfo entry has been compiled.
+
+The tgetent routine loads the entry for name. It returns 1 on success, 0 if there is no such entry, and -1 if the terminfo database could not be found. The emulation ignores the buffer pointer bp.
+
+The tgetflag routine gets the boolean entry for id, or zero if it is not available.
+
+The tgetnum routine gets the numeric entry for id, or -1 if it is not available.
+
+The tgetstr routine returns the string entry for id, or zero if it is not available. Use tputs to output the returned string. The return value will also be copied to the buffer pointed to by area, and the area value will be updated to point past the null ending this value.
+
+Only the first two characters of the id parameter of tgetflag, tgetnum and tgetstr are compared in lookups.
+
+The tgoto routine instantiates the parameters into the given capability. The output from this routine is to be passed to tputs.
+
+The tputs routine is described on the curs_terminfo(3X) manual page. It can retrieve capabilities by either termcap or terminfo name.
+
+The variables PC, UP and BC are set by tgetent to the terminfo entry's data for pad_char, cursor_up and backspace_if_not_bs, respectively. UP is not used by ncurses. PC is used in the tdelay_output function. BC is used in the tgoto emulation. The variable ospeed is set by ncurses in a system-specific coding to reflect the terminal speed.
+
+Return Value
+Except where explicitly noted, routines that return an integer return ERR upon failure and OK (SVr4 only specifies "an integer value other than ERR") upon successful completion.
+
+Routines that return pointers return NULL on error.
 
 ---
