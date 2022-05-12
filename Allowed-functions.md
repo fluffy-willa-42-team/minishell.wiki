@@ -1,4 +1,5 @@
 # Allowed functions
+
 ## readline
 ```c
 char *readline (const char *prompt);
