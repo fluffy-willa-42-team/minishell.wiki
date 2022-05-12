@@ -364,6 +364,7 @@ The opendir() function opens a directory stream corresponding to
 the directory name, and returns a pointer to the directory
 stream.  The stream is positioned at the first entry in the
 directory.
+
 ---
 
 ## readdir
